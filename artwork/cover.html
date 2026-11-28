@@ -2,43 +2,88 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>App Design Skill · README cover artwork</title>
+  <title>App Design Skill · Passage on iPhone</title>
   <style>
+    @font-face { font-family: "Instrument Serif"; src: url("../docs/fonts/instrument-serif-latin.woff2") format("woff2"); }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
-    body { width: 1600px; height: 800px; overflow: hidden; background: #17263a; color: #f6f4eb; display: grid; grid-template-columns: 670px 1fr; font-family: "Barlow", Bahnschrift, system-ui, sans-serif; }
-    header { position: relative; padding: 53px 60px; display: flex; flex-direction: column; }
-    .byline { display: flex; align-items: center; gap: 16px; font: 22px Consolas, monospace; }
-    .mark { width: 31px; height: 25px; transform: skew(-22deg); border-inline: 7px solid #ff946c; position: relative; }
-    .mark::after { content: ""; position: absolute; width: 100%; top: 40%; border-top: 5px solid #ff946c; }
-    h1 { font-size: 140px; font-weight: 680; line-height: .86; letter-spacing: -.07em; margin: auto 0; }
+    body {
+      width: 1600px; height: 864px; overflow: hidden; position: relative;
+      color: #22352d; background: linear-gradient(117deg, #f5f3e9 4%, #e8ebdd 55%, #d3dbcb 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header { position: absolute; inset: 64px auto 58px 76px; width: 510px; display: flex; flex-direction: column; align-items: flex-start; }
+    .author { margin: 0; font-size: 23px; font-weight: 580; letter-spacing: -.025em; }
+    .heading { margin-block: auto; }
+    h1 { margin: 0; font: 400 143px/.88 "Instrument Serif", Georgia, serif; letter-spacing: -.042em; }
     h1 span { display: block; }
-    h1 em { font: italic 160px/.9 Georgia, serif; letter-spacing: -.095em; color: #ff946c; }
-    .description { border-top: 1px solid #74828c; padding-top: 19px; margin: 0; font: 28px/1.15 "Barlow", Bahnschrift, sans-serif; }
-    main { position: relative; overflow: hidden; background: #ff946c; }
-    iframe { position: absolute; width: 390px; height: 100%; border: 0; background: #f6f4eb; pointer-events: none; }
-    .frame { position: absolute; width: 390px; height: 647px; overflow: hidden; outline: 2px solid #17263a; box-shadow: 9px 9px 0 #bd6648; background: #f6f4eb; }
-    .board { left: 46px; top: 48px; height: 678px; }
-    .detail { left: 480px; top: 160px; height: 593px; }
+    .summary { max-width: 410px; margin: 34px 0 0; font-size: 28px; line-height: 1.35; letter-spacing: -.025em; }
+    .caption { margin: 0; border-top: 1px solid #a9b0a1; padding-top: 14px; width: 305px; font-size: 19px; color: #47574b; }
+    .caption b { font-weight: 650; }
+    .phone {
+      width: 384px; height: 809px; position: absolute; padding: 9px; border-radius: 61px;
+      border: 1px solid #3d4240;
+      background: linear-gradient(108deg, #777d79 0%, #d2d4cb 12%, #525754 27%, #29302d 68%, #b9bcb5 91%, #565d58 100%);
+      box-shadow: inset 0 0 0 1px #b8bcb2, inset 0 0 0 3px #525854, inset 0 0 0 5px #171a18,
+                  2px 4px 2px #596052, 7px 12px 13px rgb(41 51 39 / 25%), 23px 36px 35px -4px rgb(42 56 40 / 26%);
+      transform-origin: center;
+    }
+    .board { left: 663px; top: 14px; transform: rotate(-5deg) scale(.96); z-index: 2; }
+    .detail { left: 1090px; top: 58px; transform: rotate(5deg) scale(.92); }
+    .phone::before, .phone::after {
+      content: ""; position: absolute; background: linear-gradient(90deg, #444b46, #a4aaa2);
+      border-radius: 3px; width: 3px;
+    }
+    .phone::before { height: 53px; top: 174px; left: -3px; box-shadow: 0 66px 0 #6b736b; }
+    .phone::after { height: 75px; top: 218px; right: -3px; }
+    .glass { position: relative; height: 100%; width: 100%; border: 3px solid #101311; border-radius: 53px; overflow: hidden; background: #faf9f5; }
+    .status { height: 47px; display: flex; align-items: center; justify-content: space-between; padding: 3px 28px 0; color: #171e19; font: 650 15px/1 "Segoe UI", sans-serif; }
+    .island { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 97px; height: 27px; border-radius: 24px; background: #101211; }
+    .island::after { content: ""; width: 7px; height: 7px; position: absolute; right: 11px; top: 10px; border-radius: 50%; background: #20272d; box-shadow: inset 1px 1px 2px #0c0e11; }
+    .indicators { display: flex; align-items: center; gap: 6px; }
+    .signal { display: flex; align-items: flex-end; gap: 1.5px; height: 10px; }
+    .signal i { width: 3px; border-radius: 1px; background: currentColor; height: 4px; }
+    .signal i:nth-child(2) { height: 6px; } .signal i:nth-child(3) { height: 8px; } .signal i:last-child { height: 10px; }
+    .battery { width: 20px; height: 10px; border: 1px solid #61675f; border-radius: 3px; padding: 1px; position: relative; }
+    .battery::before { content: ""; height: 100%; width: 90%; display: block; border-radius: 1px; background: currentColor; }
+    .battery::after { content: ""; position: absolute; height: 4px; width: 2px; right: -3px; top: 2px; background: #737a71; border-radius: 1px; }
+    iframe { width: 100%; height: calc(100% - 69px); display: block; border: 0; background: #faf9f5; pointer-events: none; }
+    .home { width: 111px; height: 4px; position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); border-radius: 5px; background: #232a25; }
   </style>
 </head>
 <body>
-  <header><div class="byline"><i class="mark" aria-hidden="true"></i>TypischSinan / Agent Skills</div>
-    <h1><span>App</span><span>Design</span><em>Skill.</em></h1>
-    <p class="description">Mobile UI for coding agents</p>
+  <header>
+    <p class="author">TypischSinan</p>
+    <div class="heading"><h1><span>App Design</span>Skill</h1><p class="summary">Mobile UI for coding agents.</p></div>
+    <p class="caption"><b>Passage</b> · Berlin to Hamburg</p>
   </header>
-  <main aria-label="Two screens from the Passage demo">
-    <div class="frame board"><iframe src="../docs/index.html" title="Berlin departures" scrolling="no"></iframe></div>
-    <div class="frame detail"><iframe src="../docs/index.html#ice-708" title="Hamburg train after a platform change" scrolling="no"></iframe></div>
-  </main>
+  <main aria-label="Passage departure board and train details shown on two iPhone mockups"></main>
+  <template id="device">
+    <div class="phone"><div class="glass">
+      <div class="status" aria-hidden="true"><span>08:36</span><span class="island"></span><span class="indicators"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div>
+      <iframe scrolling="no"></iframe><span class="home" aria-hidden="true"></span>
+    </div></div>
+  </template>
   <script>
-    const detail = document.querySelector(".detail iframe");
-    function showChange() {
-      const control = detail.contentDocument.querySelector("#simulate");
-      if (control?.getAttribute("aria-pressed") === "false") control.click();
+    const screens = [
+      { style: "board", url: "../docs/index.html", title: "Departures from Berlin" },
+      { style: "detail", url: "../docs/index.html#ice-708", title: "Hamburg train after a platform change" }
+    ];
+    for (const screen of screens) {
+      const device = document.querySelector("#device").content.firstElementChild.cloneNode(true);
+      device.classList.add(screen.style);
+      const frame = device.querySelector("iframe");
+      frame.title = screen.title;
+      frame.src = screen.url;
+      frame.addEventListener("load", () => {
+        const doc = frame.contentDocument;
+        if (screen.style === "detail") doc.querySelector("#simulate").click();
+        // Frame the passenger UI. The demo controls live outside the app.
+        doc.querySelector("footer").hidden = true;
+        doc.querySelector(".app").style.minHeight = "100dvh";
+      });
+      document.querySelector("main").append(device);
     }
-    detail.addEventListener("load", showChange);
-    showChange();
   </script>
 </body>
 </html>

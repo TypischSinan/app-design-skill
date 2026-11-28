@@ -2,15 +2,15 @@
 
 A mobile UI/UX design skill for AI coding agents. Give Codex, Claude Code, or Cursor a real app task and it helps choose the visual hierarchy, build the interaction, and check what happens when something changes.
 
-![App Design Skill by TypischSinan. Two screens from Passage show the Berlin departure board and a train whose platform has changed to 11.](artwork/cover.png)
+![Two iPhone mockups running Passage. The first shows the glass roof of Berlin Hauptbahnhof above the 08:42 departure. The second shows the change to platform 11 for Hamburg.](artwork/cover.png)
 
-**[Try the live demo](https://typischsinan.github.io/app-design-skill/)** · [Read the skill](skills/app-design/SKILL.md) · [Deutsch](README.de.md)
+**[Try the live demo](https://typischsinan.github.io/app-design-skill/)** · [Read the skill](skills/app-design/SKILL.md)
 
 ## Try a platform change
 
 Imagine walking through Berlin Hbf with six minutes to catch your train. The departure board gives the 08:42 to Hamburg the largest type on the screen. Open it, choose **Simulate platform change**, and the detail view shows **11**, the previous platform **8**, and the departure time. Return to the board and the new platform follows you.
 
-That one interaction explains the design choices. Times line up for scanning. The orange treatment signals a change and the text spells it out. Returning by keyboard brings focus back to the train you opened. Times and services in Passage are simulated. [Open Passage](https://typischsinan.github.io/app-design-skill/)
+Times line up for scanning. A warm accent and the words “Platform changed” draw attention to the new number. Returning by keyboard brings focus back to the train you opened. Times and services in Passage are simulated. [Open Passage](https://typischsinan.github.io/app-design-skill/)
 
 ## Install
 
@@ -50,4 +50,6 @@ For a manual install, copy the entire [app-design folder](skills/app-design) int
 - **Try a second product.** A separate field-notes prototype exposed a focus issue after submission. The skill now asks the agent to check what a second Enter can activate. [Trial notes and evaluation briefs](evaluations/briefs.md)
 - **Explore the influences.** See how Anthropic, UI UX Pro Max, Taste Skill, Impeccable, and Expo approach design, and which ideas shaped this project. [Comparison with pinned sources](research/design-skills.md)
 
-Created by [TypischSinan](https://github.com/TypischSinan). Released under the [MIT License](LICENSE).
+Created by [TypischSinan](https://github.com/TypischSinan). The skill and demo code are available under the [MIT License](LICENSE).
+
+The station photograph is by Emile Donzel, resized and cropped in the demo and cover. [Original photograph](https://commons.wikimedia.org/wiki/File:Berlin_hauptbahnhof_inside.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Instrument Serif is distributed under the [SIL Open Font License](docs/fonts/OFL.txt).

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f4eb">
+  <meta name="theme-color" content="#faf9f5">
   <meta name="description" content="Try Passage, a mobile departure board built as a worked example of the App Design Skill. Follow a train through a platform change.">
   <title>Passage · App Design Skill demo</title>
   <link rel="stylesheet" href="passage.css">
@@ -13,12 +13,13 @@
   <main class="app">
     <header class="brand"><span class="brand-name"><span class="rails" aria-hidden="true"></span>Passage</span><span class="brand-detail">Rail timetable</span></header>
     <section id="screen"></section>
-    <footer>
-      <div class="fixture"><span>Timetable simulation</span><span>08:36 CET</span></div>
-      <button class="simulation" id="simulate" type="button" aria-pressed="false">Simulate platform change</button>
-      <a class="source" href="https://github.com/TypischSinan/app-design-skill">App Design Skill on GitHub ↗</a>
-    </footer>
+    <div class="fixture"><span>Timetable simulation</span><time>08:36 CET</time></div>
   </main>
+  <footer aria-label="About the demo">
+    <button class="simulation" id="simulate" type="button" aria-pressed="false">Simulate platform change</button>
+    <a class="source" href="https://github.com/TypischSinan/app-design-skill">App Design Skill on GitHub ↗</a>
+    <p class="credit">Station photograph by <a href="https://commons.wikimedia.org/wiki/File:Berlin_hauptbahnhof_inside.jpg">Emile Donzel</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped for this view.</p>
+  </footer>
   <p class="sr-only" role="status" id="notice"></p>
 </body>
 </html>

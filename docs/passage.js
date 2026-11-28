@@ -33,12 +33,14 @@ function row(service) {
 
 function board() {
   const next = services[0];
-  return `<div class="station-heading"><p class="subheading">Departures from</p><h1 tabindex="-1">Berlin Hbf<span class="period">.</span></h1></div>
+  return `<div class="station-heading">
+      <img src="berlin-hbf.webp" width="1400" height="1050" alt="Evening light under the glass roof of Berlin Hauptbahnhof">
+      <div class="station-caption"><p>Departures from</p><h1 tabindex="-1">Berlin Hbf</h1></div>
+    </div>
     <a class="ticket" href="#${next.id}" id="link-${next.id}">
-      <div class="ticket-top"><span>Next departure</span><span>${next.line}</span></div>
-      <div class="ticket-time">${next.time}<span class="direction" aria-hidden="true">↗</span></div>
-      <strong class="destination">${next.destination}</strong>
-      <div class="ticket-bottom ${changed ? "changed" : ""}"><span>${platformLabel(next)}</span><span>View stops <b aria-hidden="true">→</b></span></div>
+      <div class="ticket-top"><span>Next departure</span><span class="service-id">${next.line}</span></div>
+      <div class="next-line"><time class="ticket-time">${next.time}</time><span class="round-arrow" aria-hidden="true">↗</span></div>
+      <div class="ticket-bottom"><strong class="destination">${next.destination}</strong><span class="platform-label ${changed ? "changed" : ""}">${platformLabel(next)}</span></div>
     </a>
     <section class="later" aria-labelledby="later-title"><div class="list-head"><h2 id="later-title">Later departures</h2><span>Platform</span></div>
     <ul class="departures">${services.slice(1).map(row).join("")}</ul></section>`;
@@ -48,17 +50,30 @@ function detail(service) {
   const platform = platformFor(service);
   const isChanged = platform !== service.platform;
   const stops = [[service.time, "Berlin Hbf"], ...service.via, [service.arrival, service.destination]];
-  return `<a class="back" href="#board">← Departures</a>
-    <div class="detail-heading"><p class="subheading">${service.line} to</p><h1 tabindex="-1">${service.destination}<span class="period">.</span></h1></div>
-    <div class="assignment ${isChanged ? "changed" : ""}"><div><span class="assignment-label">${isChanged ? "Platform changed" : "Departure platform"}</span>
-    <strong aria-label="Platform ${platform}">${platform}</strong></div>
-    <div class="assignment-side">${isChanged ? `<span>Previously ${service.platform}</span>` : ""}<span>Departs ${service.time}</span></div></div>
-    <section class="itinerary" aria-labelledby="stops-title"><div class="list-head"><h2 id="stops-title">Route stops</h2><span>Local time</span></div>
-    <ol class="stops">${stops.map(([time, name]) => `<li><span class="node" aria-hidden="true"></span><span>${name}</span><time>${time}</time></li>`).join("")}</ol></section>`;
+  const [departureHour, departureMinute] = service.time.split(":").map(Number);
+  const [arrivalHour, arrivalMinute] = service.arrival.split(":").map(Number);
+  const travelMinutes = (arrivalHour - departureHour) * 60 + arrivalMinute - departureMinute;
+  const duration = `${Math.floor(travelMinutes / 60)} h ${travelMinutes % 60} min`;
+  return `<div class="detail-nav"><a class="back" href="#board">← Departures</a><span class="service-id">${service.line}</span></div>
+    <div class="detail-heading"><p>From Berlin Hbf to</p><h1 tabindex="-1">${service.destination}</h1></div>
+    <div class="assignment ${isChanged ? "changed" : ""}">
+      <div class="sign-header"><span class="assignment-label">${isChanged ? "Platform changed" : "Departure platform"}</span><span class="departure-time">Departs ${service.time}</span></div>
+      <div class="platform-numbers">
+        ${isChanged ? `<span class="previous">Previously <s>${service.platform}</s></span><span class="change-arrow" aria-hidden="true">→</span>` : ""}
+        <span class="current">${isChanged ? "Now" : ""}<strong aria-label="Platform ${platform}">${platform}</strong></span>
+      </div>
+    </div>
+    <section class="itinerary" aria-labelledby="stops-title"><div class="list-head"><h2 id="stops-title">Your route</h2><span>${stops.length} stops</span></div>
+    <ol class="stops">${stops.map(([time, name], index) => {
+      const role = index === 0 ? "Departure" : index === stops.length - 1 ? "Arrival" : "";
+      return `<li><span class="node" aria-hidden="true"></span><span>${name}${role ? `<small>${role}</small>` : ""}</span><time>${time}</time></li>`;
+    }).join("")}</ol>
+    <p class="journey-time"><span>Journey time</span><strong>${duration}</strong></p></section>`;
 }
 
 function render(navigation = false) {
   const service = services.find(item => "#" + item.id === location.hash);
+  document.querySelector(".brand").hidden = Boolean(service);
   screen.innerHTML = service ? detail(service) : board();
   document.title = (service ? service.destination : "Berlin departures") + " · Passage · App Design Skill";
   simulate.textContent = changed ? "Restore original platform" : "Simulate platform change";

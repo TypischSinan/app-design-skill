@@ -16,4 +16,4 @@ A beautifully styled departure card can still send someone to the wrong platform
 
 The references use product decisions as their index. A reader increasing type size, a dispatcher comparing overdue jobs, and a ranger saving a draft offline need different answers about composition and recovery. This makes the skill small enough to install without a palette database, a build step, or an external service.
 
-The instructions, demo, and artwork in this repository were written for this project. The public sources above informed the design approach. The comparison documents design choices and audience size. Measuring a quality advantage would require repeated, blinded comparisons on the same tasks.
+The instructions and demo were written for this project. The public sources above informed the design approach. The comparison documents design choices and audience size. Measuring a quality advantage would require repeated, blinded comparisons on the same tasks.
