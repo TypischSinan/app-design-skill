@@ -40,7 +40,12 @@ For a manual install, copy the entire [app-design folder](skills/app-design) int
 
 Start with the screen's main decision, then open the component guide you need. The navigation study follows the same print edition across an iPhone tab bar, an Android tablet rail, and a desktop browser sidebar. [View the full-size study](skills/app-design/assets/navigation-study.png)
 
-![Three layouts of a print collection. On iPhone the selected Collection destination appears in a bottom bar, on Android it appears in a side rail, and on the web it appears in a labeled sidebar.](skills/app-design/assets/navigation-study.png)
+<picture>
+  <source media="(max-width: 600px)" srcset="skills/app-design/assets/navigation-study-mobile.png">
+  <img src="skills/app-design/assets/navigation-study.png" alt="Hokusai’s Great Wave in Imprint. Collection is a bottom tab on iPhone, a rail item beside the print list on Android, and a sidebar link beside the full print on desktop.">
+</picture>
+
+The study uses Katsushika Hokusai's *The Great Wave off Kanagawa*. [Public-domain reproduction on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Great_Wave_off_Kanagawa2.jpg)
 
 | When the app needs… | The skill helps decide… |
 | --- | --- |

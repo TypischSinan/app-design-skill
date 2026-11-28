@@ -1,147 +1,104 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Navigation study · A print archive across three screens</title>
-  <style>
-    * { box-sizing: border-box; }
-    :root { font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #26362d; background: #edece3; }
-    body { max-width: 1720px; margin: auto; padding: 40px; }
-    h1, h2, h3, p, figure { margin: 0; }
-    h1 { font: 400 clamp(36px, 4vw, 66px)/1.05 Georgia, serif; letter-spacing: -.055em; }
-    .studies { display: grid; grid-template-columns: 290px minmax(440px, .91fr) minmax(530px, 1.09fr); gap: 28px; margin-top: 35px; }
-    figcaption { border-top: 1px solid #a7ada3; padding-top: 13px; margin-bottom: 18px; }
-    h2 { font-size: 19px; font-weight: 650; }
-    figcaption p { font-size: 14px; color: #536254; margin-top: 3px; }
-    .frame { height: 457px; background: #fcfaf5; border: 1px solid #a6ada1; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 8px #2b412c0c; }
-    .phone { display: flex; flex-direction: column; border-radius: 25px; }
-    .top { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #d9dccf; padding: 9px 16px; font-size: 13px; }
-    .wordmark { font: bold 17px/1.2 Georgia, serif; letter-spacing: -.055em; }
-    .object { min-width: 0; padding: 14px 16px; }
-    .mount { display: grid; place-items: center; background: #dce1d5; padding: 14px; }
-    canvas { display: block; width: auto; height: 175px; max-width: 100%; object-fit: contain; box-shadow: 1px 3px 4px #2b392a35; }
-    h3 { font: 400 30px/1.1 Georgia, serif; letter-spacing: -.055em; margin: 12px 0 3px; }
-    .by { font-size: 13px; color: #4f5c52; }
-    .spec { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 10px; align-items: baseline; border-top: 1px solid #d3d8cb; padding-top: 7px; margin-top: 10px; font-size: 12px; }
-    .spec b { font-weight: 650; }
-    .nav-items { display: flex; gap: 3px; }
-    .dest { display: flex; align-items: center; gap: 5px; color: #5e695f; font-size: 12px; }
-    .dest.active { color: #213c2c; font-weight: 700; }
-    .ico { display: grid; place-items: center; width: 28px; height: 22px; }
-    .glyph { display: inline-block; width: 14px; height: 14px; position: relative; }
-    .collection { border: 1.6px solid currentColor; border-radius: 2px; box-shadow: -3px 3px 0 -1px #fcfaf5, -3px 3px 0 0 currentColor; }
-    .saved { width: 11px; background: currentColor; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
-    .artists::before, .artists::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); border: 1.6px solid currentColor; }
-    .artists::before { width: 5px; height: 5px; top: 0; border-radius: 50%; }
-    .artists::after { width: 12px; height: 5px; bottom: 0; border-radius: 8px 8px 3px 3px; }
-    .phone .nav-items { margin: auto 12px 10px; border: 1px solid #d6dacf; background: #f1f2eb; border-radius: 28px; padding: 4px; }
-    .phone .dest { flex: 1; flex-direction: column; gap: 0; border-radius: 22px; padding: 2px; font-size: 10px; }
-    .phone .active { background: #dce5d7; }
-    .tablet { display: grid; grid-template-columns: 74px minmax(0,1fr); }
-    .rail, .sidebar { background: #eef1e8; border-right: 1px solid #d2d7cb; }
-    .rail { padding-top: 18px; text-align: center; }
-    .rail .wordmark { font-size: 25px; }
-    .rail .nav-items { flex-direction: column; margin-top: 24px; gap: 18px; }
-    .rail .dest { flex-direction: column; gap: 3px; font-size: 11px; }
-    .rail .ico { width: 44px; height: 25px; border-radius: 15px; }
-    .rail .active .ico, .sidebar .active { background: #d3dfcd; }
-    .tablet .content, .web-main { min-width: 0; }
-    .tablet .split { display: grid; grid-template-columns: minmax(112px,.8fr) minmax(0,1.2fr); }
-    .records { padding: 12px 0; border-right: 1px solid #d9dccf; }
-    .record { padding: 10px 9px; margin: 0 6px 4px; font-size: 13px; border-inline-start: 2px solid transparent; }
-    .record span { display: block; color: #526253; font-size: 11px; margin-top: 2px; }
-    .record.selected { border-color: #35573c; background: #e8eee2; }
-    .tablet .object { padding: 13px 11px; }
-    .tablet .mount { padding: 10px; }
-    .tablet canvas { height: 167px; }
-    .browser-line { display: flex; align-items: center; padding: 8px 12px; gap: 15px; background: #e3e7de; border-bottom: 1px solid #c8cebf; font-size: 12px; }
-    .browser-line code { font: inherit; background: #f8f9f2; border-radius: 5px; padding: 3px 10px; }
-    .web-shell { display: grid; grid-template-columns: 119px minmax(0,1fr); height: 100%; }
-    .sidebar { padding: 16px 8px; }
-    .sidebar .wordmark { padding-left: 4px; }
-    .sidebar .nav-items { flex-direction: column; margin-top: 26px; }
-    .sidebar .dest { padding: 6px 3px; border-radius: 4px; }
-    .web-main .top { justify-content: start; color: #526253; }
-    .web-main .object { padding: 18px; display: grid; grid-template-columns: minmax(0,1.32fr) minmax(100px,1fr); column-gap: 16px; align-content: start; align-items: start; }
-    .web-main .mount { grid-row: 1/6; padding: 12px; min-height: 263px; }
-    .web-main canvas { height: 215px; }
-    .web-main h3 { margin-top: 3px; font-size: 33px; }
-    .web-main .by, .web-main .spec { grid-column: 2; }
-    .web-main .spec { display: grid; }
-    .note { margin-top: 14px; max-width: 51ch; color: #435548; font-size: 14px; }
-    @media (max-width: 1400px) {
-      .studies { grid-template-columns: minmax(260px,290px) minmax(400px,1fr); }
-      .studies figure:last-child { grid-column: 1/-1; max-width: 680px; width: 100%; }
-    }
-    @media (max-width: 800px) {
-      body { padding: 18px; } .studies { display: flex; flex-direction: column; }
-      .phone { max-width: 290px; } .tablet { grid-template-columns: 60px minmax(0,1fr); }
-      .tablet .split { grid-template-columns: minmax(85px,.8fr) minmax(0,1.2fr); } .web-shell { grid-template-columns: 98px minmax(0,1fr); }
-      .frame { height: auto; min-height: 420px; } .phone .nav-items { margin-top: 8px; }
-    }
-    @media (max-width: 530px) { .web-main .object { display: block; padding: 10px; } .web-main .mount { min-height: 0; } .web-main canvas { height: 150px; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imprint · Navigation study</title>
+<style>
+* { box-sizing: border-box }
+:root { --ink:#181e28; --blue:#224877; --paper:#fffdf6; font: 16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink) }
+body,h1,h2,h3,p,figure { margin:0 }
+body { background:#e8e4da }
+.plate { max-width:1400px; margin:auto; display:grid; grid-template-columns:38% 62%; }
+.cover { position:relative; isolation:isolate; overflow:hidden; background:#173554; color:white; padding:36px 42px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; }
+.cover::before { content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,#0c2842e8,#143757b5),url(great-wave.webp) 33% center/auto 113%; }
+.intro { align-self:stretch; display:flex; align-items:baseline; justify-content:space-between; gap:8px; border-bottom:1px solid #ffffff59; padding-bottom:12px; }
+h1,.logo { font:italic 400 42px/.95 Georgia,serif; letter-spacing:-.075em }
+.intro span { font-size:15px; color:#f0eee6 }
+.phone { background:var(--paper);color:var(--ink);width:290px;border:7px solid #10161e;outline:1px solid #9a9c9d;border-radius:41px;overflow:hidden;box-shadow:1px 2px 0 3px #53585b,12px 18px 26px #0714257a; margin:30px 0 26px; }
+.status { display:flex; align-items:center; justify-content:space-between; height:37px; padding:0 21px; font-size:12px;font-weight:650; position:relative }
+.status::before { content:""; position:absolute; left:50%; transform:translateX(-50%); width:72px;height:19px;border-radius:20px;background:#101418 }
+.battery { width:18px;height:9px;border:1px solid #555;border-radius:2px;box-shadow:inset 0 0 0 1px white;background:#27332e }
+.crumb { padding:6px 16px 10px;font-size:13px;color:var(--blue) }
+.phone .wave { height:216px;width:100%;display:block;object-fit:cover;object-position:36% 50% }
+.info { padding:17px 17px 13px }
+.artist { font-size:13px;font-weight:600;color:#465364 }
+h3 { font:400 42px/.99 Georgia,serif; letter-spacing:-.06em;margin:6px 0 11px }
+.meta { font-size:13px; color:#575b5e }
+.phone .meta { border-top:1px solid #c8c5bb;padding-top:9px }
+.nav { display:flex }
+.dest { display:flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap }
+.phone .nav { border-top:1px solid #ccc8bb;justify-content:space-around;padding:9px 7px 3px; }
+.phone .dest,.rail .dest { flex-direction:column;gap:4px;font-size:11px }
+.active { color:var(--blue);font-weight:700 }
+.icon { width:16px;height:16px;display:inline-block;position:relative;flex:none }
+.works { border:1.5px solid;border-radius:2px;box-shadow:-3px 3px 0 -1px var(--paper),-3px 3px 0 0 currentColor }
+.saved { width:12px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%) }
+.artists::before,.artists::after { content:"";position:absolute;left:50%;transform:translateX(-50%);border:1.5px solid;border-radius:50% }
+.artists::before { width:6px;height:6px;top:0 }.artists::after { width:13px;height:6px;bottom:0;border-radius:8px 8px 2px 2px }
+.home { width:76px;height:4px;background:var(--ink);margin:9px auto 6px;border-radius:4px }
+.cap { display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%; }
+.cap h2 { font-size:21px;font-weight:600;letter-spacing:-.035em }
+.cap p { font-size:15px }
+.cover .cap { border-top:1px solid #ffffff59;padding-top:11px }
+.examples { padding:24px 32px 27px; display:grid; gap:22px; align-content:center }
+.examples .cap { margin-bottom:8px }
+.examples .cap p {color:#545752}
+.tablet { display:grid; grid-template-columns:72px 26% 1fr; background:var(--paper);border:7px solid #292c30;border-radius:21px;overflow:hidden;min-height:222px;box-shadow:1px 2px 0 #aaa99f,0 4px 8px #30332d1c }
+.rail { display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;background:#e7ebed;border-right:1px solid #ced2d3 }
+.rail .dest { width:65px }
+.rail .active .icon { outline:6px solid #c5d4e2;background:#c5d4e2; }
+.records { border-right:1px solid #d8d4ca;padding:17px 8px }
+.records h3 { font-size:22px;margin:0 0 13px }
+.record { line-height:1.22; padding:8px;font-size:13px;color:#4f565d }
+.selected { border-left:3px solid var(--blue);background:#e7edf0;font-weight:650;color:var(--ink) }
+.preview { padding:12px;display:grid;align-content:center;gap:6px; }
+.preview img { width:100%;height:122px;object-fit:cover;object-position:50% 42% }
+.preview strong {font:400 23px/1 Georgia,serif;letter-spacing:-.045em }
+.browser { background:#fffdf7;border:1px solid #aaa99f;border-radius:9px;overflow:hidden;box-shadow:0 5px 10px #30332d1c }
+.address { background:#f1f0eb;border-bottom:1px solid #cfcdc5;display:flex;align-items:center;gap:18px;padding:7px 12px;font-size:11px;color:#4b5058 }
+.dots { width:7px;height:7px;border-radius:100%;background:#b9b9b3;box-shadow:11px 0 #b9b9b3,22px 0 #b9b9b3;margin-right:19px }
+.web { display:grid;grid-template-columns:113px 1fr;min-height:190px; }
+.sidebar { padding:15px 9px;display:flex;flex-direction:column;gap:3px;background:#f7f5ef }
+.sidebar .logo {font-size:24px;margin:0 4px 12px}
+.sidebar .dest { padding:6px;font-size:12px }
+.sidebar .active { background:#e2e9ed }
+.gallery { display:flex;align-items:center;justify-content:center;gap:20px;background:#192a38;color:#fffdf6;padding:17px; }
+.gallery img { width:49%;max-width:237px;height:auto;box-shadow:0 4px 9px #0005 }
+.gallery h3 {font-size:28px}
+.gallery .meta,.gallery .artist {color:#d8dedd;font-size:12px}
+@media(max-width:950px){.plate{grid-template-columns:35% 65%}.cover{padding:23px 12px}.phone{width:min(94%,290px)}.examples{padding:16px}.tablet{grid-template-columns:60px 27% 1fr}.gallery{gap:12px}.intro{flex-wrap:wrap}}
+@media(max-width:720px){.plate{display:block}.cover{padding:24px}.phone{margin:26px 0}.examples{padding:22px 12px}.tablet{grid-template-columns:55px 28% 1fr}.web{grid-template-columns:110px 1fr}.gallery{flex-wrap:wrap;text-align:center}.gallery img{width:min(100%,180px)}.cap{flex-wrap:wrap}.rail .dest{width:100%}}
+</style>
 </head>
-<body>
-  <h1>A print archive across three screens</h1>
-  <div class="studies">
-    <figure><figcaption><h2>iPhone</h2><p>Compact window · destination tabs</p></figcaption>
-      <div class="frame phone"><div class="top"><span>‹ Collection</span><span class="wordmark">Imprint</span></div><div class="object"></div><div class="nav-items"></div></div>
-      <p class="note">Collection owns the open print. Back leads to the same row. The other tabs keep their own place.</p>
-    </figure>
-    <figure><figcaption><h2>Android tablet</h2><p>Roomy window · rail and two panes</p></figcaption>
-      <div class="frame tablet"><div class="rail"><span class="wordmark">Im.</span><div class="nav-items"></div></div>
-        <div class="content"><div class="top"><b>Collection</b><span>3 editions</span></div><div class="split"><div class="records">
-          <div class="record selected">Low Tide<span>Mira Holt</span></div><div class="record">Silverbank<span>Tom Lane</span></div><div class="record">North Pier<span>Ada Mills</span></div>
-        </div><div class="object"></div></div></div></div>
-      <p class="note">The rail selects a destination. The highlighted row selects an edition. A narrower pane can keep the same record open.</p>
-    </figure>
-    <figure><figcaption><h2>Desktop browser</h2><p>Wide workspace · links and direct entry</p></figcaption>
-      <div class="frame"><div class="browser-line"><span>← &nbsp; →</span><code>/collection/low-tide</code></div>
-        <div class="web-shell"><div class="sidebar"><span class="wordmark">Imprint</span><div class="nav-items"></div></div><div class="web-main">
-          <div class="top">Collection &nbsp; / &nbsp; Low Tide</div><div class="object"></div>
-        </div></div></div>
-      <p class="note">A URL identifies the edition. The selected sidebar link locates it in the collection, including on direct entry.</p>
-    </figure>
-  </div>
-  <template id="edition"><div class="mount"><canvas width="260" height="304" role="img" aria-label="Low Tide, a two-color relief print with rust-colored wave lines"></canvas></div><h3>Low Tide</h3><p class="by">Mira Holt · Linocut</p><div class="spec"><span>Edition</span><b>07 / 25</b></div></template>
-  <script>
-    // All three layouts use the same fictional artwork and record.
-    for (const nav of document.querySelectorAll(".nav-items")) {
-      for (const label of ["Collection", "Saved", "Artists"]) {
-        const destination = document.createElement("span");
-        destination.className = "dest" + (label === "Collection" ? " active" : "");
-        destination.innerHTML = '<span class="ico" aria-hidden="true"><i class="glyph ' + label.toLowerCase() + '"></i></span>';
-        destination.append(label);
-        nav.append(destination);
-      }
-    }
-    for (const panel of document.querySelectorAll(".object")) {
-      panel.append(document.querySelector("#edition").content.cloneNode(true));
-      if (panel.closest(".web-main")) {
-        panel.insertAdjacentHTML("beforeend", '<div class="spec"><span>Sheet size</span><b>24 × 30 cm</b></div><div class="spec"><span>Paper</span><b>Cotton rag</b></div>');
-      }
-      const ctx = panel.querySelector("canvas").getContext("2d");
-      ctx.fillStyle = "#f7edda";
-      ctx.fillRect(0, 0, 260, 304);
-      ctx.save();
-      ctx.beginPath(); ctx.rect(14, 14, 232, 240); ctx.clip();
-      ctx.fillStyle = "#e7d7b2"; ctx.fillRect(14, 14, 232, 240);
-      ctx.fillStyle = "#bb512e"; ctx.beginPath(); ctx.arc(177, 80, 32, 0, Math.PI * 2); ctx.fill();
-      for (let n = 0; n < 35; n++) {
-        ctx.beginPath();
-        for (let x = -2; x < 268; x += 2) {
-          const y = 113 + n * 5 + 24 * Math.sin(x / 53 + n / 13) + 15 * Math.sin(x / 32 - n / 8);
-          if (x === -2) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = n < 13 ? "#9b452e" : "#273e35";
-        ctx.lineWidth = 2 + n / 13; ctx.stroke();
-      }
-      ctx.restore();
-      ctx.fillStyle = "#26382e"; ctx.font = "22px Georgia"; ctx.fillText("Low Tide", 14, 283);
-      ctx.font = "12px sans-serif"; ctx.textAlign = "right"; ctx.fillText("M. HOLT", 246, 281);
-    }
-  </script>
-</body>
-</html>
+<body><main class="plate">
+<section class="cover">
+<div class="intro"><h1>Imprint</h1><span>Japanese woodblock prints</span></div>
+<div class="phone"><div class="status" aria-hidden="true">9:41<i class="battery"></i></div><p class="crumb">‹ Collection</p>
+<img class="wave" src="great-wave.webp" alt="Foam curls over boats beneath Hokusai’s Great Wave">
+<div class="info"><p class="artist">Katsushika Hokusai</p><h3>The Great Wave</h3><p class="meta">Color woodblock print · c. 1831</p></div>
+<div class="nav"></div><div class="home"></div></div>
+<div class="cap"><h2>iPhone</h2><p>Destination tabs</p></div></section>
+<section class="examples" aria-label="Tablet and desktop layouts">
+<figure><figcaption class="cap"><h2>Android tablet</h2><p>Rail + collection list</p></figcaption><div class="tablet"><div class="rail"></div>
+<div class="records"><h3>Collection</h3><p class="record selected">The Great Wave</p><p class="record">Fine Wind, Clear Morning</p><p class="record">Ejiri in Suruga Province</p></div>
+<div class="preview"><img src="great-wave.webp" alt=""><strong>The Great Wave</strong><span class="meta">Katsushika Hokusai</span></div></div></figure>
+<figure><figcaption class="cap"><h2>Desktop browser</h2><p>Sidebar + direct link</p></figcaption>
+<div class="browser"><div class="address"><i class="dots"></i>/collection/the-great-wave</div><div class="web"><div class="sidebar"><span class="logo">Imprint</span></div>
+<div class="gallery"><img src="great-wave.webp" alt="The full woodblock print"><div><p class="artist">Katsushika Hokusai</p><h3>The Great Wave</h3><p class="meta">Japan · Edo period</p></div></div></div></div></figure>
+</section></main>
+<script>
+for (const region of document.querySelectorAll(".nav, .rail, .sidebar")) {
+  for (const [label, icon] of [["Collection","works"],["Saved","saved"],["Artists","artists"]]) {
+    const item=document.createElement("span");
+    item.className="dest"+(icon==="works" ? " active" : "");
+    const mark=document.createElement("i");
+    mark.className="icon "+icon;
+    mark.setAttribute("aria-hidden","true");
+    item.append(mark,label);
+    region.append(item);
+  }
+}
+</script>
+<!-- Artwork: Katsushika Hokusai, The Great Wave off Kanagawa. Public-domain reproduction: https://commons.wikimedia.org/wiki/File:Great_Wave_off_Kanagawa2.jpg -->
+</body></html>
