@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navigation study · A print archive across three screens</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #26362d; background: #edece3; }
+    body { max-width: 1720px; margin: auto; padding: 40px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1 { font: 400 clamp(36px, 4vw, 66px)/1.05 Georgia, serif; letter-spacing: -.055em; }
+    .studies { display: grid; grid-template-columns: 290px minmax(440px, .91fr) minmax(530px, 1.09fr); gap: 28px; margin-top: 35px; }
+    figcaption { border-top: 1px solid #a7ada3; padding-top: 13px; margin-bottom: 18px; }
+    h2 { font-size: 19px; font-weight: 650; }
+    figcaption p { font-size: 14px; color: #536254; margin-top: 3px; }
+    .frame { height: 457px; background: #fcfaf5; border: 1px solid #a6ada1; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 8px #2b412c0c; }
+    .phone { display: flex; flex-direction: column; border-radius: 25px; }
+    .top { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #d9dccf; padding: 9px 16px; font-size: 13px; }
+    .wordmark { font: bold 17px/1.2 Georgia, serif; letter-spacing: -.055em; }
+    .object { min-width: 0; padding: 14px 16px; }
+    .mount { display: grid; place-items: center; background: #dce1d5; padding: 14px; }
+    canvas { display: block; width: auto; height: 175px; max-width: 100%; object-fit: contain; box-shadow: 1px 3px 4px #2b392a35; }
+    h3 { font: 400 30px/1.1 Georgia, serif; letter-spacing: -.055em; margin: 12px 0 3px; }
+    .by { font-size: 13px; color: #4f5c52; }
+    .spec { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 10px; align-items: baseline; border-top: 1px solid #d3d8cb; padding-top: 7px; margin-top: 10px; font-size: 12px; }
+    .spec b { font-weight: 650; }
+    .nav-items { display: flex; gap: 3px; }
+    .dest { display: flex; align-items: center; gap: 5px; color: #5e695f; font-size: 12px; }
+    .dest.active { color: #213c2c; font-weight: 700; }
+    .ico { display: grid; place-items: center; width: 28px; height: 22px; }
+    .glyph { display: inline-block; width: 14px; height: 14px; position: relative; }
+    .collection { border: 1.6px solid currentColor; border-radius: 2px; box-shadow: -3px 3px 0 -1px #fcfaf5, -3px 3px 0 0 currentColor; }
+    .saved { width: 11px; background: currentColor; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
+    .artists::before, .artists::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); border: 1.6px solid currentColor; }
+    .artists::before { width: 5px; height: 5px; top: 0; border-radius: 50%; }
+    .artists::after { width: 12px; height: 5px; bottom: 0; border-radius: 8px 8px 3px 3px; }
+    .phone .nav-items { margin: auto 12px 10px; border: 1px solid #d6dacf; background: #f1f2eb; border-radius: 28px; padding: 4px; }
+    .phone .dest { flex: 1; flex-direction: column; gap: 0; border-radius: 22px; padding: 2px; font-size: 10px; }
+    .phone .active { background: #dce5d7; }
+    .tablet { display: grid; grid-template-columns: 74px minmax(0,1fr); }
+    .rail, .sidebar { background: #eef1e8; border-right: 1px solid #d2d7cb; }
+    .rail { padding-top: 18px; text-align: center; }
+    .rail .wordmark { font-size: 25px; }
+    .rail .nav-items { flex-direction: column; margin-top: 24px; gap: 18px; }
+    .rail .dest { flex-direction: column; gap: 3px; font-size: 11px; }
+    .rail .ico { width: 44px; height: 25px; border-radius: 15px; }
+    .rail .active .ico, .sidebar .active { background: #d3dfcd; }
+    .tablet .content, .web-main { min-width: 0; }
+    .tablet .split { display: grid; grid-template-columns: minmax(112px,.8fr) minmax(0,1.2fr); }
+    .records { padding: 12px 0; border-right: 1px solid #d9dccf; }
+    .record { padding: 10px 9px; margin: 0 6px 4px; font-size: 13px; border-inline-start: 2px solid transparent; }
+    .record span { display: block; color: #526253; font-size: 11px; margin-top: 2px; }
+    .record.selected { border-color: #35573c; background: #e8eee2; }
+    .tablet .object { padding: 13px 11px; }
+    .tablet .mount { padding: 10px; }
+    .tablet canvas { height: 167px; }
+    .browser-line { display: flex; align-items: center; padding: 8px 12px; gap: 15px; background: #e3e7de; border-bottom: 1px solid #c8cebf; font-size: 12px; }
+    .browser-line code { font: inherit; background: #f8f9f2; border-radius: 5px; padding: 3px 10px; }
+    .web-shell { display: grid; grid-template-columns: 119px minmax(0,1fr); height: 100%; }
+    .sidebar { padding: 16px 8px; }
+    .sidebar .wordmark { padding-left: 4px; }
+    .sidebar .nav-items { flex-direction: column; margin-top: 26px; }
+    .sidebar .dest { padding: 6px 3px; border-radius: 4px; }
+    .web-main .top { justify-content: start; color: #526253; }
+    .web-main .object { padding: 18px; display: grid; grid-template-columns: minmax(0,1.32fr) minmax(100px,1fr); column-gap: 16px; align-content: start; align-items: start; }
+    .web-main .mount { grid-row: 1/6; padding: 12px; min-height: 263px; }
+    .web-main canvas { height: 215px; }
+    .web-main h3 { margin-top: 3px; font-size: 33px; }
+    .web-main .by, .web-main .spec { grid-column: 2; }
+    .web-main .spec { display: grid; }
+    .note { margin-top: 14px; max-width: 51ch; color: #435548; font-size: 14px; }
+    @media (max-width: 1400px) {
+      .studies { grid-template-columns: minmax(260px,290px) minmax(400px,1fr); }
+      .studies figure:last-child { grid-column: 1/-1; max-width: 680px; width: 100%; }
+    }
+    @media (max-width: 800px) {
+      body { padding: 18px; } .studies { display: flex; flex-direction: column; }
+      .phone { max-width: 290px; } .tablet { grid-template-columns: 60px minmax(0,1fr); }
+      .tablet .split { grid-template-columns: minmax(85px,.8fr) minmax(0,1.2fr); } .web-shell { grid-template-columns: 98px minmax(0,1fr); }
+      .frame { height: auto; min-height: 420px; } .phone .nav-items { margin-top: 8px; }
+    }
+    @media (max-width: 530px) { .web-main .object { display: block; padding: 10px; } .web-main .mount { min-height: 0; } .web-main canvas { height: 150px; } }
+  </style>
+</head>
+<body>
+  <h1>A print archive across three screens</h1>
+  <div class="studies">
+    <figure><figcaption><h2>iPhone</h2><p>Compact window · destination tabs</p></figcaption>
+      <div class="frame phone"><div class="top"><span>‹ Collection</span><span class="wordmark">Imprint</span></div><div class="object"></div><div class="nav-items"></div></div>
+      <p class="note">Collection owns the open print. Back leads to the same row. The other tabs keep their own place.</p>
+    </figure>
+    <figure><figcaption><h2>Android tablet</h2><p>Roomy window · rail and two panes</p></figcaption>
+      <div class="frame tablet"><div class="rail"><span class="wordmark">Im.</span><div class="nav-items"></div></div>
+        <div class="content"><div class="top"><b>Collection</b><span>3 editions</span></div><div class="split"><div class="records">
+          <div class="record selected">Low Tide<span>Mira Holt</span></div><div class="record">Silverbank<span>Tom Lane</span></div><div class="record">North Pier<span>Ada Mills</span></div>
+        </div><div class="object"></div></div></div></div>
+      <p class="note">The rail selects a destination. The highlighted row selects an edition. A narrower pane can keep the same record open.</p>
+    </figure>
+    <figure><figcaption><h2>Desktop browser</h2><p>Wide workspace · links and direct entry</p></figcaption>
+      <div class="frame"><div class="browser-line"><span>← &nbsp; →</span><code>/collection/low-tide</code></div>
+        <div class="web-shell"><div class="sidebar"><span class="wordmark">Imprint</span><div class="nav-items"></div></div><div class="web-main">
+          <div class="top">Collection &nbsp; / &nbsp; Low Tide</div><div class="object"></div>
+        </div></div></div>
+      <p class="note">A URL identifies the edition. The selected sidebar link locates it in the collection, including on direct entry.</p>
+    </figure>
+  </div>
+  <template id="edition"><div class="mount"><canvas width="260" height="304" role="img" aria-label="Low Tide, a two-color relief print with rust-colored wave lines"></canvas></div><h3>Low Tide</h3><p class="by">Mira Holt · Linocut</p><div class="spec"><span>Edition</span><b>07 / 25</b></div></template>
+  <script>
+    // All three layouts use the same fictional artwork and record.
+    for (const nav of document.querySelectorAll(".nav-items")) {
+      for (const label of ["Collection", "Saved", "Artists"]) {
+        const destination = document.createElement("span");
+        destination.className = "dest" + (label === "Collection" ? " active" : "");
+        destination.innerHTML = '<span class="ico" aria-hidden="true"><i class="glyph ' + label.toLowerCase() + '"></i></span>';
+        destination.append(label);
+        nav.append(destination);
+      }
+    }
+    for (const panel of document.querySelectorAll(".object")) {
+      panel.append(document.querySelector("#edition").content.cloneNode(true));
+      if (panel.closest(".web-main")) {
+        panel.insertAdjacentHTML("beforeend", '<div class="spec"><span>Sheet size</span><b>24 × 30 cm</b></div><div class="spec"><span>Paper</span><b>Cotton rag</b></div>');
+      }
+      const ctx = panel.querySelector("canvas").getContext("2d");
+      ctx.fillStyle = "#f7edda";
+      ctx.fillRect(0, 0, 260, 304);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(14, 14, 232, 240); ctx.clip();
+      ctx.fillStyle = "#e7d7b2"; ctx.fillRect(14, 14, 232, 240);
+      ctx.fillStyle = "#bb512e"; ctx.beginPath(); ctx.arc(177, 80, 32, 0, Math.PI * 2); ctx.fill();
+      for (let n = 0; n < 35; n++) {
+        ctx.beginPath();
+        for (let x = -2; x < 268; x += 2) {
+          const y = 113 + n * 5 + 24 * Math.sin(x / 53 + n / 13) + 15 * Math.sin(x / 32 - n / 8);
+          if (x === -2) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = n < 13 ? "#9b452e" : "#273e35";
+        ctx.lineWidth = 2 + n / 13; ctx.stroke();
+      }
+      ctx.restore();
+      ctx.fillStyle = "#26382e"; ctx.font = "22px Georgia"; ctx.fillText("Low Tide", 14, 283);
+      ctx.font = "12px sans-serif"; ctx.textAlign = "right"; ctx.fillText("M. HOLT", 246, 281);
+    }
+  </script>
+</body>
+</html>

@@ -38,11 +38,18 @@ For a manual install, copy the entire [app-design folder](skills/app-design) int
 
 ## Inside the skill
 
+Start with the screen's main decision, then open the component guide you need. The navigation study follows the same print edition across an iPhone tab bar, an Android tablet rail, and a desktop browser sidebar. [View the full-size study](skills/app-design/assets/navigation-study.png)
+
+![Three layouts of a print collection. On iPhone the selected Collection destination appears in a bottom bar, on Android it appears in a side rail, and on the web it appears in a labeled sidebar.](skills/app-design/assets/navigation-study.png)
+
 | When the app needs… | The skill helps decide… |
 | --- | --- |
 | A recognizable visual identity | Which feature of the work should shape the screen, from a departure time to a waveform. [Composition examples](skills/app-design/references/composition.md) |
-| A native or responsive layout | How navigation, touch, focus, large text, and available width affect the flow on iOS, Android, React Native, Expo, Flutter, and the web. [Platform guidance](skills/app-design/references/platforms.md) |
-| An honest loading, empty, or error state | What the person can trust, what survives an interruption, and how to recover without losing work. [Recovery patterns](skills/app-design/references/recovery.md) |
+| Platform-appropriate navigation | Which destinations belong in tabs, a rail, a drawer, or browser links. Where Back, search, selection, and page tools belong. [Navigation and app bars](skills/app-design/references/navigation.md) · [Platform guidance](skills/app-design/references/platforms.md) |
+| A collection people can scan | How to align rows, crop a gallery, adapt a table, and carry selection across list/detail layouts. [Collections and reading surfaces](skills/app-design/references/collections.md) |
+| Forms and controls that fit the task | How to choose, group, and style actions, search, filters, pickers, text inputs, and attachments. [Actions and inputs](skills/app-design/references/controls.md) |
+| Feedback at the right level | When to use inline feedback, a menu, sheet, dialog, banner, progress indicator, or undo action. [Layers and feedback](skills/app-design/references/layers.md) · [Recovery patterns](skills/app-design/references/recovery.md) |
+| A product-specific workspace | How a player, map, calendar, editor, checkout, chart, or conversation should shape its own screen. [Specialized surfaces](skills/app-design/references/specialized.md) |
 
 ## Evidence and design research
 

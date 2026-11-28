@@ -1,5 +1,17 @@
 # Choosing a composition from the task
 
+## Work out the visual hierarchy
+
+Lay out one real record and its primary action before multiplying it into a full screen. Set three relationships: the outer edge shared by the heading and content, the smaller gap that binds a label to its value, and the larger interval that starts the next group. For an existing app, take those dimensions from a neighboring screen. In a fresh compact web prototype, try a 20 CSS px gutter, 4 px between related text lines, and 24 px between groups. Adjust by eye with actual content. On native, start with the platform's margins and text styles.
+
+Choose the element that carries the product's character. A reading app might put it in the cover and title treatment. A work queue might express it through precise numeric alignment and a distinctive exception mark. Keep the controls readable beside either. Pick type samples with an accent, a descender, a long name, and two comparable numbers. Compare their optical size, line height, and baselines together.
+
+Use a surface change to explain ownership or overlap. A sheet can cast a shadow over its parent. Rows that already share a background can use spacing or a short inset divider. Match corner shapes to containment, and compare icons by their visible silhouettes. A small outlined circle can look lighter than a square drawn at the same nominal size. Inspect the selected and disabled versions beside a row with no icon.
+
+Check the same composition with the system's light and dark appearances when supported. Define foreground, surface, separator, selection, and error roles in pairs. Look at the actual photographic crop and each overlay behind text. For motion, keep a stable visual anchor during the transition, such as the selected row or image. With reduced motion, a cut or a short fade can preserve the same change of state.
+
+## Start from the person's decision
+
 Read the row that resembles the work. Each is a starting hypothesis. Keep the visual language, terminology, and assets the user already has.
 
 | Person and decision | Build the composition around | A detail that earns its space | Stress case |

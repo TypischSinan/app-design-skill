@@ -1,4 +1,4 @@
 interface:
   display_name: "App Design"
-  short_description: "Design distinctive app screens and recovery flows"
-  default_prompt: "Use $app-design to improve this app flow and verify its primary action."
+  short_description: "Shape app navigation, layouts, and components"
+  default_prompt: "Use $app-design to design this screen, fit its navigation to the platform, and verify the main interaction."

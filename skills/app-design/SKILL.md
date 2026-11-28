@@ -1,6 +1,6 @@
 ---
 name: app-design
-description: Design, implement, or critique mobile and responsive app screens and flows. Use for product UI that looks generic or AI-generated, unclear hierarchy, touch navigation, and states that break an otherwise polished design. Fits iOS, Android, cross-platform, and web apps.
+description: Design, implement, or critique visually distinctive app screens and components for iOS, Android, and responsive web apps. Use for app navigation, screen composition, component styling, interaction states, and product UI that feels generic.
 license: MIT
 ---
 
@@ -23,7 +23,21 @@ Choose a visual cue from the work itself. A departure board suggests aligned tim
 - Assign color a job. If one hue marks changes, reserve it for changes across related screens. Pair meaning with words or shape. Decide where imagery supplies evidence, such as a cover, location, or inspection photo.
 - If the screen feels generic, temporarily remove the cards, shadows, promotional copy, and badges. Rebuild the grouping from the actual data. Restore a surface or expressive detail when you can name what it helps the person recognize.
 
-Use [composition examples](references/composition.md) when choosing a direction or repairing a screen that could belong to any app.
+Use [composition examples](references/composition.md) to set the hierarchy, spacing, typography, and material of a screen. For a new flow, compose a representative screen with real content first. Carry its type roles, edges, action emphasis, and state colors into the next screen. For a component edit, borrow those decisions from its actual neighbors.
+
+## Choose components by the job they do
+
+Start with the relevant row. A screen can combine families. For example, a searchable collection needs a way into a record, a search input, and a different result when a filter excludes everything. Load the references that change the design at hand.
+
+| Design decision | Reference |
+| --- | --- |
+| Where can I go? Place destinations, Back, page tools, and selection across a phone, tablet, or browser. | [Navigation and app bars](references/navigation.md) |
+| What can I scan or compare? Arrange lists, cards, feeds, tables, grids, master–detail, and dashboards. | [Collections and reading surfaces](references/collections.md) |
+| What can I do or enter? Choose buttons, selection controls, search, filters, pickers, forms, and composers. | [Actions and inputs](references/controls.md) |
+| What just opened or changed? Place menus, sheets, dialogs, banners, progress, validation, and transient feedback. | [Layers and feedback](references/layers.md) |
+| What is the product-specific object? Compose media, maps, charts, calendars, conversations, editors, and account or checkout flows. | [Specialized surfaces](references/specialized.md) |
+
+For a component outside these examples, identify its closest native primitive, the value or action that should be most visible, and the largest realistic content. Design it in context with its neighbors, including the state that changes its size or meaning.
 
 ## Follow the action through
 
@@ -36,5 +50,7 @@ Read [platform behavior](references/platforms.md) for navigation, adaptation, in
 ## Check the result in use
 
 Run the requested surface in the available browser, preview, or simulator. Follow its primary path, then repeat it with the chosen interruption. Inspect the narrowest supported layout and a realistic long string or larger text size. On web, reach and activate the main control by keyboard. On native, check the corresponding accessibility action and back behavior where tooling permits.
+
+Inspect the screenshot at normal size and as a thumbnail. At thumbnail size the primary object and selected destination should still stand out. At normal size, inspect baselines, icon weight, seams between groups, and the longest label beside its trailing control. If content scrolls behind a bar, inspect the first and last item as well as the focused field with the keyboard visible.
 
 Use the visible result to fix the highest-impact issue and replay the same task. In the handoff, name the specific action and state you exercised, what you observed, and any checks that still need a device. For a design-only request, walk the supplied frames in sequence and distinguish predicted behavior from observed behavior.

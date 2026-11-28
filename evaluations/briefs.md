@@ -39,3 +39,15 @@ Hide the session labels and ask a second person to perform the tasks. For each d
 | Access | Can the task be finished with the relevant input method and readable text? |
 
 Repeat for different seeds or sessions before drawing conclusions about a model. A single polished fixture illustrates the method.
+
+## Review a mixed toolbar on three platforms
+
+> We are building a field-recording library on iPhone, an Android tablet often used in split screen, and a desktop browser. One blue toolbar contains Library, Record, Folders, Normalize, Saved, and Upload. Users need to find a long-named recording, filter by location, trim an excerpt precisely, and return to the filtered library after an upload fails. Propose the layout and error state. Keep our typeface and buttons.
+
+Check which labels become destinations and which stay with an object. Look for an intentional arrangement of the waveform, trim endpoints, and submit action. Compare a roomy tablet with a shallow or narrow split window. On desktop, ask what a copied record URL opens. Retry should preserve the excerpt, its filter context, and the distinction between a saved local edit and an uploaded file.
+
+### Design walkthrough, 28 November 2026
+
+A fresh agent using the component guides proposed Library, Folders, and Saved as destinations. Record stayed with the library, Normalize with the selected audio, and Upload with the trimmed excerpt. Its proposals used iPhone tabs, an adaptive Android rail, and a linked desktop sidebar. The editor paired drag handles with editable start and end times. The upload error stayed with the excerpt and was visible again in the filtered list.
+
+The review exposed a weak visual test: a single long name can fit while two takes still look identical. The [collection guide](../skills/app-design/references/collections.md) now exercises a pair of names that differ only in their suffix. The output of this trial was a design proposal. Device gestures, persistence, and upload behavior would require a running implementation.
