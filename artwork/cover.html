@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>App Design Skill · README cover artwork</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { width: 1600px; height: 800px; overflow: hidden; background: #17263a; color: #f6f4eb; display: grid; grid-template-columns: 670px 1fr; font-family: "Barlow", Bahnschrift, system-ui, sans-serif; }
+    header { position: relative; padding: 53px 60px; display: flex; flex-direction: column; }
+    .byline { display: flex; align-items: center; gap: 16px; font: 22px Consolas, monospace; }
+    .mark { width: 31px; height: 25px; transform: skew(-22deg); border-inline: 7px solid #ff946c; position: relative; }
+    .mark::after { content: ""; position: absolute; width: 100%; top: 40%; border-top: 5px solid #ff946c; }
+    h1 { font-size: 140px; font-weight: 680; line-height: .86; letter-spacing: -.07em; margin: auto 0; }
+    h1 span { display: block; }
+    h1 em { font: italic 160px/.9 Georgia, serif; letter-spacing: -.095em; color: #ff946c; }
+    .description { border-top: 1px solid #74828c; padding-top: 19px; margin: 0; font: 28px/1.15 "Barlow", Bahnschrift, sans-serif; }
+    main { position: relative; overflow: hidden; background: #ff946c; }
+    iframe { position: absolute; width: 390px; height: 100%; border: 0; background: #f6f4eb; pointer-events: none; }
+    .frame { position: absolute; width: 390px; height: 647px; overflow: hidden; outline: 2px solid #17263a; box-shadow: 9px 9px 0 #bd6648; background: #f6f4eb; }
+    .board { left: 46px; top: 48px; height: 678px; }
+    .detail { left: 480px; top: 160px; height: 593px; }
+  </style>
+</head>
+<body>
+  <header><div class="byline"><i class="mark" aria-hidden="true"></i>TypischSinan / Agent Skills</div>
+    <h1><span>App</span><span>Design</span><em>Skill.</em></h1>
+    <p class="description">Mobile UI for coding agents</p>
+  </header>
+  <main aria-label="Two screens from the Passage demo">
+    <div class="frame board"><iframe src="../docs/index.html" title="Berlin departures" scrolling="no"></iframe></div>
+    <div class="frame detail"><iframe src="../docs/index.html#ice-708" title="Hamburg train after a platform change" scrolling="no"></iframe></div>
+  </main>
+  <script>
+    const detail = document.querySelector(".detail iframe");
+    function showChange() {
+      const control = detail.contentDocument.querySelector("#simulate");
+      if (control?.getAttribute("aria-pressed") === "false") control.click();
+    }
+    detail.addEventListener("load", showChange);
+    showChange();
+  </script>
+</body>
+</html>
